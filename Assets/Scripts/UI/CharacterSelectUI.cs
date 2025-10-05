@@ -1,0 +1,33 @@
+using TMPro;
+using Unity.Netcode;
+using Unity.Services.Lobbies.Models;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class CharacterSelectUI : MonoBehaviour
+{
+    [SerializeField] private Button readyButton;
+    [SerializeField] private Button mainMenuButton;
+    [SerializeField] private TextMeshProUGUI lobbyNameText;
+    [SerializeField] private TextMeshProUGUI lobbyCodeText;
+
+    private void Awake()
+    {
+        readyButton.onClick.AddListener(() => {
+            CharacterSelectReady.Instance.SetPlayerReady();
+        });
+        mainMenuButton.onClick.AddListener(() => {
+            GameLobby.Instance.LeaveLobby();
+            NetworkManager.Singleton.Shutdown();
+            Loader.Load(Loader.Scene.MainMenuScene);
+        });
+    }
+
+    private void Start()
+    {
+        Lobby lobby = GameLobby.Instance.GetLobby();
+
+        lobbyNameText.text = lobby.Name;
+        lobbyCodeText.text = lobby.LobbyCode;
+    }
+}
