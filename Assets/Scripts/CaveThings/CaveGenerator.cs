@@ -1,5 +1,7 @@
+using NavMeshPlus.Components;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.Tilemaps;
 
 public class CaveGenerator : MonoBehaviour
@@ -15,6 +17,7 @@ public class CaveGenerator : MonoBehaviour
     [SerializeField][Range(0, 1)] private float _caveDensity;
     [SerializeField] private float _perlinSensitivity;
     [SerializeField] private GameObject _cubePrefab;
+    [SerializeField] private NavMeshAgent _connectedTestAgent;
     private float[,] _weights;
     private float _xOffset;
     private float _yOffset;
@@ -52,13 +55,7 @@ public class CaveGenerator : MonoBehaviour
         {
             return;
         }
-        GenerateCave();
-        CreateNewWorms();
-        while (_worms.Count > 0)
-        {
-            GenerateWorms();
-        }
-        CreateTileMap();
+        GenerateNewCave();
     }
 
     private void Update()
@@ -94,6 +91,41 @@ public class CaveGenerator : MonoBehaviour
         {
             CreateTileMap();
         }
+    }
+
+    private void GenerateNewCave()
+    {
+        bool mapConnected = false;
+
+        while (!mapConnected)
+        {
+            Debug.Log("Generating new map.");
+            GenerateCave();
+            CreateNewWorms();
+            while (_worms.Count > 0)
+            {
+                GenerateWorms();
+            }
+            CreateTileMap();
+            BuildNavMesh();
+
+            mapConnected = true;
+            _connectedTestAgent.transform.position = new(_floorDarkMap.transform.lossyScale.x * _origins[0].x, _floorDarkMap.transform.lossyScale.y * _origins[0].y, 0f);
+            foreach(Vector2Int origin in _origins)
+            {
+                Vector3 target = new(_floorDarkMap.transform.lossyScale.x * origin.x, _floorDarkMap.transform.lossyScale.y * origin.y, 0f);
+                NavMeshPath path = new();
+                if(!_connectedTestAgent.CalculatePath(target, path) || path.status != NavMeshPathStatus.PathComplete)
+                {
+                    mapConnected = false;
+                }
+            }
+        }
+    }
+
+    private void BuildNavMesh()
+    {
+        FindObjectOfType<NavMeshSurface>().BuildNavMesh();
     }
 
     private void GenerateCave()
