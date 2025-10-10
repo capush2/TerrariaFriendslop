@@ -43,4 +43,25 @@ public class Mine : MonoBehaviour
     {
         OnDestroyEvent?.Invoke(this, null);
     }
+
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        if (!_isActive)
+        {
+            return;
+        }
+
+        Damageable damageable = collision.GetComponent<Damageable>();
+        if (damageable == null)
+        {
+            return;
+        }
+
+        damageable.Damage(6);
+
+        // TODO: Add SFX.
+        // TODO: Add Particle System.
+        Debug.Log("Boom.");
+        Destroy(gameObject);
+    }
 }

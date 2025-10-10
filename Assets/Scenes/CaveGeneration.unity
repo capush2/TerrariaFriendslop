@@ -475,6 +475,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _layingPeriod: 5
+  _layingDistance: 5
   _minePrefab: {fileID: 4574140666654226724, guid: ea35ad256eed89047912084fa096af9c, type: 3}
 --- !u!43 &593733681
 Mesh:
@@ -693,26 +694,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1580130475423769121, guid: 3ac4f2909913b54458e413e834e059e3, type: 3}
-      propertyPath: _speed
-      value: 15
-      objectReference: {fileID: 0}
     - target: {fileID: 1717232048503412972, guid: 3ac4f2909913b54458e413e834e059e3, type: 3}
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 593733681}
-    - target: {fileID: 3400747299371951116, guid: 3ac4f2909913b54458e413e834e059e3, type: 3}
-      propertyPath: m_Layer
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6357941671408905311, guid: 3ac4f2909913b54458e413e834e059e3, type: 3}
-      propertyPath: m_Layer
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7354384456711622545, guid: 3ac4f2909913b54458e413e834e059e3, type: 3}
-      propertyPath: m_CullingMask.m_Bits
-      value: 759
-      objectReference: {fileID: 0}
     - target: {fileID: 7912633273084944659, guid: 3ac4f2909913b54458e413e834e059e3, type: 3}
       propertyPath: m_Name
       value: Player

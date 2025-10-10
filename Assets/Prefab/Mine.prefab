@@ -95,6 +95,7 @@ GameObject:
   - component: {fileID: 2723122063238110708}
   - component: {fileID: 341390600684487069}
   - component: {fileID: 4574140666654226724}
+  - component: {fileID: 3946656646013539692}
   m_Layer: 8
   m_Name: Mine
   m_TagString: Untagged
@@ -185,3 +186,38 @@ MonoBehaviour:
   _inactiveColor: {r: 1, g: 1, b: 1, a: 1}
   _activeColor: {r: 1, g: 0, b: 0, a: 1}
   _activationDelay: 5
+--- !u!58 &3946656646013539692
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5534470308851909361}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 2.25

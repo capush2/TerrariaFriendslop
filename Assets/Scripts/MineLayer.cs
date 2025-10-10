@@ -1,10 +1,10 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class MineLayer : MonoBehaviour
 {
     [SerializeField] private float _layingPeriod;
+    [SerializeField] private float _layingDistance;
     [SerializeField] private Mine _minePrefab;
 
     private List<Mine> _mineList;
@@ -22,8 +22,24 @@ public class MineLayer : MonoBehaviour
         if (_timer > _layingPeriod)
         {
             _timer = 0f;
-            Mine mine = Instantiate(_minePrefab, transform.position, Quaternion.identity);
-            mine.OnDestroyEvent += Mine_OnDestroyEvent;
+
+            bool isLayingTooClose = false;
+            foreach(Mine mine in _mineList)
+            {
+                if (Vector3.Distance(transform.position, mine.transform.position) < _layingDistance)
+                {
+                    isLayingTooClose = true;
+                }
+            }
+
+            if(isLayingTooClose)
+            {
+                return;
+            }
+
+            Mine mineInstance = Instantiate(_minePrefab, transform.position, Quaternion.identity);
+            _mineList.Add(mineInstance);
+            mineInstance.OnDestroyEvent += Mine_OnDestroyEvent;
         }
     }
 
