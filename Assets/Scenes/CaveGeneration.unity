@@ -350,6 +350,7 @@ GameObject:
   - component: {fileID: 538759642}
   - component: {fileID: 538759641}
   - component: {fileID: 538759644}
+  - component: {fileID: 538759645}
   m_Layer: 8
   m_Name: RoamingAgent
   m_TagString: Untagged
@@ -461,6 +462,20 @@ NavMeshAgent:
   m_BaseOffset: 0.5
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 0
+--- !u!114 &538759645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 538759640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f4bc9b260506c44bb3ca30cbc351343, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _layingPeriod: 5
+  _minePrefab: {fileID: 4574140666654226724, guid: ea35ad256eed89047912084fa096af9c, type: 3}
 --- !u!43 &593733681
 Mesh:
   m_ObjectHideFlags: 0

@@ -58,7 +58,6 @@ public class FOVPlayerTester : MonoBehaviour
 
     private void SwitchLight()
     {
-        Debug.Log($"Switched lights to: {(_usingLamp ? nameof(_flashLightSO) : nameof(_lampSO))}.");
         _fov.SetParameters(_usingLamp ? _flashLightSO : _lampSO);
         _usingLamp = !_usingLamp;
     }
